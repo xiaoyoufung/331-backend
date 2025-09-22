@@ -25,7 +25,7 @@ public class EventController {
                                            @RequestParam(value = "_page", required = false) Integer page){
        Page<Event> pageOutput = eventService.getEvents(perPage, page);
         HttpHeaders responseHeaders = new HttpHeaders();
-        responseHeaders.set("x-Total-Count", String.valueOf(pageOutput.getTotalElements()));
+        responseHeaders.set("x-total-Count", String.valueOf(pageOutput.getTotalElements()));
         return new ResponseEntity<>(pageOutput.getContent(), responseHeaders, HttpStatus.OK);
     }
 

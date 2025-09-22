@@ -8,8 +8,6 @@ import org.springframework.stereotype.Repository;
 import se311.lab.entity.Event;
 import se311.lab.repository.EventRepository;
 
-import java.util.List;
-
 @Repository
 @RequiredArgsConstructor
 @Profile("db")

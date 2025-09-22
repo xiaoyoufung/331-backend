@@ -5,13 +5,16 @@ import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.ApplicationListener;
 import org.springframework.stereotype.Component;
 import se311.lab.entity.Event;
+import se311.lab.entity.Organizer;
 import se311.lab.repository.EventRepository;
+import se311.lab.repository.OrganizeRepository;
 
 @Component
 @RequiredArgsConstructor
 
 public class InitApp implements ApplicationListener<ApplicationReadyEvent> {
     final EventRepository eventRepository;
+    final OrganizeRepository organizerRepository;
     @Override
     public void onApplicationEvent(ApplicationReadyEvent event) {
         eventRepository.save(Event.builder()
@@ -50,5 +53,33 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent> {
                 .time("10.00 am - 6.00 pm.")
                 .petAllowed(true)
                 .organizer("Chiang Mai Municipality").build());
+        organizerRepository.save(Organizer.builder()
+                .address("Meow Town")
+                .name("Kat Laydee")
+                .build());
+        organizerRepository.save(Organizer.builder()
+                .address("Flora City")
+                .name("Fern Pollin")
+                .build());
+
+        organizerRepository.save(Organizer.builder()
+                .address("Flora City")
+                .name("Fern Pollin")
+                .build());
+
+        organizerRepository.save(Organizer.builder()
+                .address("Playa Del Carmen")
+                .name("Carey Wales")
+                .build());
+
+        organizerRepository.save(Organizer.builder()
+                .address("Green Park Central")
+                .name("EcoFuture Group")
+                .build());
+
+        organizerRepository.save(Organizer.builder()
+                .address("Nature Reserve Trail")
+                .name("Camera Club Collective")
+                .build());
     }
 }
