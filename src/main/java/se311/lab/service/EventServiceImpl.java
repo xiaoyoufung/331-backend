@@ -5,7 +5,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import se311.lab.dao.EventDao;
 import se311.lab.entity.Event;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -24,5 +23,10 @@ public class EventServiceImpl implements EventService {
     @Override
     public Event getEvent(Long id){
         return eventDao.getEvent(id);
+    }
+
+    @Override
+    public Event save(Event event) {
+        return eventDao.save(event);
     }
 }
