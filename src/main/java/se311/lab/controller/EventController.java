@@ -1,6 +1,7 @@
 package se311.lab.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,16 +25,10 @@ public class EventController {
     @GetMapping("events")
     public ResponseEntity<?> getEventLists(@RequestParam(value = "_limit", required = false) Integer perPage,
                                            @RequestParam(value = "_page", required = false) Integer page){
-       List<Event> output = null;
-       Integer eventSize = eventService.getEventSize();
+       Page<Event> pageOutput = eventService.getEvents(perPage, page);
         HttpHeaders responseHeaders = new HttpHeaders();
-        responseHeaders.set("x-total-count", String.valueOf(eventSize));
-        try{
-         output = eventService.getEvents(perPage, page);
-            return new ResponseEntity<>(output, responseHeaders, HttpStatus.OK);
-        } catch(IndexOutOfBoundsException e){
-            return ResponseEntity.ok(output);
-        }
+        responseHeaders.set("x-Total-Count", String.valueOf(pageOutput.getTotalElements()));
+        return new ResponseEntity<>(pageOutput.getContent(), responseHeaders, HttpStatus.OK);
     }
 
     @GetMapping("events/{id}")
