@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import se311.lab.entity.Organizer;
 import se311.lab.service.OrganizerService;
+import se311.lab.util.LabMapper;
 
 @Controller
 @RequiredArgsConstructor
@@ -18,7 +19,7 @@ public class OrganizerController {
 
     @GetMapping("/organizers")
     ResponseEntity<?> getOrganizers(){
-        return ResponseEntity.ok(organizerService.getAllOrganizers());
+        return ResponseEntity.ok(LabMapper.INSTANCE.getOrganizerDTOList(organizerService.getAllOrganizers()));
     }
 
 //    @GetMapping("organizers")
