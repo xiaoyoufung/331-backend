@@ -1,10 +1,10 @@
 package se311.lab.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
 @Builder
@@ -17,5 +17,7 @@ public class Organizer {
     @EqualsAndHashCode.Exclude
     Long id;
     String name;
-    String address;
+    @OneToMany(mappedBy = "organizer")
+    @Builder.Default
+    List<Event> ownEvents = new ArrayList<>();
 }
