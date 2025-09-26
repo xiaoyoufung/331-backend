@@ -4,9 +4,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import se311.lab.entity.Organizer;
 
+import java.util.Optional;
+
 public interface OrganizerDao {
-//    Integer getOrganizerSize();
     Page<Organizer> getOrganizers(Pageable pageRequest);
-//    Organizer getOrganizer(Long id);
-//    Organizer save(Organizer organizer);
+    Optional<Organizer> findById(Long id);
 }
