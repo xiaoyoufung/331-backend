@@ -10,6 +10,6 @@ import java.util.List;
 @Mapper
 public interface LabMapper {
     LabMapper INSTANCE = Mappers.getMapper(LabMapper.class);
-    EventDTO getEventDTO(Event event);
+    EventDTO getEventDto(Event event);
     List<EventDTO> getEventDTOList(List<Event> events);
 }
