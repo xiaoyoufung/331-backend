@@ -16,28 +16,33 @@ import se311.lab.service.OrganizerService;
 public class OrganizerController {
     final OrganizerService organizerService;
 
-    @GetMapping("organizers")
-    public ResponseEntity<?> getOrganizerLists(@RequestParam(value = "_limit", required = false) Integer perPage,
-                                               @RequestParam(value = "_page", required = false) Integer page) {
-        Page<Organizer> pageOutput = organizerService.getOrganizers(perPage, page);
-        HttpHeaders responseHeaders = new HttpHeaders();
-        responseHeaders.set("x-total-Count", String.valueOf(pageOutput.getTotalElements()));
-        return new ResponseEntity<>(pageOutput.getContent(), responseHeaders, HttpStatus.OK);
+    @GetMapping("/organizers")
+    ResponseEntity<?> getOrganizers(){
+        return ResponseEntity.ok(organizerService.getAllOrganizers());
     }
 
-    @GetMapping("organizers/{id}")
-    public ResponseEntity<?> getEvent(@PathVariable("id") Long id){
-        Organizer output = organizerService.getOrganizer(id);
-        if( output != null){
-            return ResponseEntity.ok(output);
-        } else{
-            throw  new ResponseStatusException(HttpStatus.NOT_FOUND, "The given id is not found");
-        }
-    }
-
-    @PostMapping("/organizers")
-    public ResponseEntity<?> addEvent(@RequestBody Organizer organizer){
-        Organizer output = organizerService.save(organizer);
-        return ResponseEntity.ok(output);
-    }
+//    @GetMapping("organizers")
+//    public ResponseEntity<?> getOrganizerLists(@RequestParam(value = "_limit", required = false) Integer perPage,
+//                                               @RequestParam(value = "_page", required = false) Integer page) {
+//        Page<Organizer> pageOutput = organizerService.getOrganizers(perPage, page);
+//        HttpHeaders responseHeaders = new HttpHeaders();
+//        responseHeaders.set("x-total-Count", String.valueOf(pageOutput.getTotalElements()));
+//        return new ResponseEntity<>(pageOutput.getContent(), responseHeaders, HttpStatus.OK);
+//    }
+//
+//    @GetMapping("organizers/{id}")
+//    public ResponseEntity<?> getEvent(@PathVariable("id") Long id){
+//        Organizer output = organizerService.getOrganizer(id);
+//        if( output != null){
+//            return ResponseEntity.ok(output);
+//        } else{
+//            throw  new ResponseStatusException(HttpStatus.NOT_FOUND, "The given id is not found");
+//        }
+//    }
+//
+//    @PostMapping("/organizers")
+//    public ResponseEntity<?> addEvent(@RequestBody Organizer organizer){
+//        Organizer output = organizerService.save(organizer);
+//        return ResponseEntity.ok(output);
+//    }
 }
