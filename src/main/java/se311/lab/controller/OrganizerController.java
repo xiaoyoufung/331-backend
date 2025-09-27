@@ -19,7 +19,7 @@ public class OrganizerController {
 
     @GetMapping("/organizers")
     ResponseEntity<?> getOrganizers(){
-        return ResponseEntity.ok(LabMapper.INSTANCE.getOrganizerDTOList(organizerService.getAllOrganizers()));
+        return ResponseEntity.ok(LabMapper.INSTANCE.getOrganizerDto(organizerService.getAllOrganizers()));
     }
 
 //    @GetMapping("organizers")

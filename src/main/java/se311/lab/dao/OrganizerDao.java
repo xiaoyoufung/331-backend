@@ -7,6 +7,6 @@ import se311.lab.entity.Organizer;
 import java.util.Optional;
 
 public interface OrganizerDao {
-    Page<Organizer> getOrganizers(Pageable pageRequest);
+    Page<Organizer> getOrganizer(Pageable pageRequest);
     Optional<Organizer> findById(Long id);
 }

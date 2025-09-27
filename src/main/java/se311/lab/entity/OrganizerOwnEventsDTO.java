@@ -17,7 +17,7 @@ public class OrganizerOwnEventsDTO {
     String title;
     String description;
     String location;
-    String data;
+    String date;
     String time;
     Boolean petAllowed;
     List<Participant> participants;

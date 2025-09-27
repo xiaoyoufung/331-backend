@@ -6,5 +6,5 @@ import java.util.List;
 
 public interface OrganizerService {
     List<Organizer> getAllOrganizers();
-    Page<Organizer> getOrganizers(Integer pageSize, Integer page);
+    Page<Organizer> getOrganizer(Integer page, Integer pageSize);
 }

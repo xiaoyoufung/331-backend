@@ -2,7 +2,6 @@ package se311.lab.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.util.List;
 
 @Data

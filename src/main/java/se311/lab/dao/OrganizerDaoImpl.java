@@ -15,7 +15,7 @@ public class OrganizerDaoImpl implements OrganizerDao{
     final OrganizeRepository organizeRepository;
 
     @Override
-    public Page<Organizer> getOrganizers(Pageable pageRequest) {
+    public Page<Organizer> getOrganizer(Pageable pageRequest) {
         return organizeRepository.findAll(pageRequest);
     }
 

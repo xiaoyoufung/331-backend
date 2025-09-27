@@ -17,11 +17,12 @@ public class OrganizerServiceImpl implements OrganizerService {
 
     @Override
     public List<Organizer> getAllOrganizers() {
-        return organizerDao.getOrganizers(Pageable.unpaged()).getContent();
+        return organizerDao.getOrganizer(Pageable.unpaged()).getContent();
     }
 
     @Override
-    public Page<Organizer> getOrganizers(Integer pageSize, Integer page) {
-        return organizerDao.getOrganizers(PageRequest.of(page, pageSize));
+    public Page<Organizer> getOrganizer(Integer page, Integer pageSize) {
+        return organizerDao.getOrganizer(PageRequest.of(page, pageSize));
     }
+
 }
